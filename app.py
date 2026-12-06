@@ -1,5 +1,5 @@
+import google.generativeai as genai
 import streamlit as st
-import google.generativeai as genai 
 from PIL import Image
 
 # Configure Gemini API key
@@ -26,7 +26,7 @@ image = ""
 # Logic to display the uploaded image
 if uploaded_file is not None:
     image = Image.open(uploaded_file)
-    st.image(image, caption="Image Uploaded.", use_column_width=True)
+    st.image(image, caption="Image Uploaded.", width="stretch")
 
 # Button to generate caption
 submit = st.button("Generate Caption about image")
