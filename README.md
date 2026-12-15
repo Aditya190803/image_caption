@@ -1,4 +1,8 @@
 # Image Caption Generator
+
+> [!NOTE]
+> **This project is archived.** It got a final update in December 2026 and is no longer maintained. The code stays here, read-only, for reference.
+
 This Streamlit app allows users to upload an image, and it automatically generates a caption or description for the image using the Gemini API. The app uses Google's **Generative AI (Gemini)** model to process the image and generate a detailed, coherent caption in a natural paragraph format.
 
 ## Features
