@@ -1,18 +1,17 @@
-import google.generativeai as genai
+from google import genai
 import streamlit as st
 from PIL import Image
 
-# Configure Gemini API key
-genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
+MODEL = "gemini-3.8-flash"
 
-# Load the Gemini model
-model = genai.GenerativeModel("gemini-2.0-flash")
+# Create the Gemini client
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 # Define function to generate response
 def get_gemini_response(image): 
     # Define a fixed prompt template to generate captions for the uploaded image
     prompt = "Generate a single, detailed caption or description for the following image, in a natural and coherent paragraph format:"
-    response = model.generate_content([prompt, image]) 
+    response = client.models.generate_content(model=MODEL, contents=[prompt, image])
     return response.text
 
 # Initialize the Streamlit app
